@@ -2,11 +2,10 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>SIDAKRT - Sistem Informasi Data Kegiatan RT</title>
+<title>SIDAKRT</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -15,369 +14,180 @@
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Poppins,sans-serif;
+    font-family:'Poppins',sans-serif;
 }
 
 body{
-    background:#f1f5f9;
-}
-
-.container{
-    display:flex;
-    min-height:100vh;
-}
-
-.sidebar{
-    width:260px;
-    background:#ffffff;
-    padding:30px 20px;
-    box-shadow:0 0 15px rgba(0,0,0,.08);
-}
-
-.logo{
-    margin-bottom:40px;
-}
-
-.logo h1{
-    color:#2563eb;
-    font-size:32px;
-}
-
-.logo p{
-    color:#64748b;
-    font-size:13px;
-}
-
-.menu{
-    list-style:none;
-}
-
-.menu li{
-    margin-bottom:12px;
-}
-
-.menu a{
-    text-decoration:none;
-    color:#334155;
-    display:block;
-    padding:14px;
-    border-radius:12px;
-    transition:.3s;
-}
-
-.menu a:hover{
-    background:#dbeafe;
-}
-
-.active{
-    background:#2563eb;
-    color:white !important;
-}
-
-.main{
-    flex:1;
+    background:#eef2f7;
     padding:30px;
-}
-
-.header{
-    background:white;
-    padding:20px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    border-radius:16px;
-}
-
-.search{
-    width:300px;
-    padding:10px;
-    border:1px solid #ddd;
-    border-radius:12px;
 }
 
 .hero{
-    background:linear-gradient(
-        135deg,
-        #2563eb,
-        #1e40af
-    );
-
-    margin-top:20px;
-    padding:30px;
-    border-radius:20px;
+    background:linear-gradient(135deg,#2563eb,#1e40af);
     color:white;
+    padding:35px;
+    border-radius:25px;
+    margin-bottom:25px;
 }
 
-.hero h2{
-    font-size:32px;
-}
-
-.hero p{
-    margin-top:10px;
+.hero h1{
+    font-size:50px;
+    margin-bottom:10px;
 }
 
 .cards{
-    margin-top:25px;
     display:grid;
-    grid-template-columns:repeat(4,1fr);
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
     gap:20px;
 }
 
 .card{
     background:white;
-    padding:25px;
-    border-radius:18px;
-    box-shadow:0 4px 10px rgba(0,0,0,.05);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
 }
 
 .card p{
     color:#64748b;
+    margin-bottom:10px;
 }
 
-.card h3{
-    margin-top:10px;
-    font-size:30px;
+.card h2{
+    font-size:45px;
 }
 
-.content{
-    display:grid;
-    grid-template-columns:2fr 1fr;
-    gap:20px;
+.actions{
     margin-top:25px;
 }
 
-.panel{
-    background:white;
-    border-radius:18px;
-    padding:20px;
+.btn{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:15px;
 }
 
-table{
-    width:100%;
-    border-collapse:collapse;
-    margin-top:15px;
+.btn:hover{
+    background:#1d4ed8;
 }
 
-th,
-td{
-    padding:12px;
-    text-align:left;
-    border-bottom:1px solid #e2e8f0;
-}
-
-.badge{
-    background:#dcfce7;
-    color:#15803d;
-    padding:6px 10px;
-    border-radius:20px;
-    font-size:12px;
-}
-
-ul.agenda{
-    list-style:none;
-    margin-top:10px;
-}
-
-ul.agenda li{
-    padding:12px 0;
-    border-bottom:1px solid #e2e8f0;
-}
-
-.footer{
-    text-align:center;
-    margin-top:20px;
-    color:#64748b;
-}
-
-@media(max-width:992px){
-
-.cards{
-    grid-template-columns:repeat(2,1fr);
-}
-
-.content{
-    grid-template-columns:1fr;
-}
-
-.sidebar{
+.modal{
     display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.4);
 }
 
+.modal-content{
+    background:white;
+    width:500px;
+    max-width:90%;
+    margin:80px auto;
+    padding:25px;
+    border-radius:20px;
 }
 
-@media(max-width:600px){
-
-.cards{
-    grid-template-columns:1fr;
+.modal-content h2{
+    margin-bottom:20px;
 }
 
-.search{
-    width:150px;
+.input-group{
+    margin-bottom:15px;
 }
 
-.hero h2{
-    font-size:22px;
+.input-group label{
+    display:block;
+    margin-bottom:5px;
 }
 
+.input-group input{
+    width:100%;
+    padding:10px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+}
+
+.save{
+    background:#16a34a;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.close{
+    background:#dc2626;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-left:10px;
 }
 
 </style>
-
 </head>
 <body>
 
-<div class="container">
+<div class="hero">
+    <h1>SIDAKRT</h1>
+    <h3>Selamat Datang Pengurus RT</h3>
+    <p>Bersama membangun lingkungan yang tertib, aktif dan transparan.</p>
+</div>
 
-    <aside class="sidebar">
+<div class="cards">
 
-        <div class="logo">
-            <h1>SIDAKRT</h1>
-            <p>Sistem Informasi Data Kegiatan RT</p>
-        </div>
+    <div class="card">
+        <p>Jumlah Warga</p>
+        <h2 id="warga">643</h2>
+    </div>
 
-        <ul class="menu">
-            <li><a href="#" class="active">🏠 Dashboard</a></li>
-            <li><a href="#">👥 Data Warga</a></li>
-            <li><a href="#">📅 Kegiatan RT</a></li>
-            <li><a href="#">📄 Pengajuan Surat</a></li>
-            <li><a href="#">💰 Keuangan RT</a></li>
-            <li><a href="#">📢 Pengumuman</a></li>
-            <li><a href="#">🖼 Galeri</a></li>
-        </ul>
+    <div class="card">
+        <p>Kepala Keluarga</p>
+        <h2 id="kk">185</h2>
+    </div>
 
-    </aside>
+    <div class="card">
+        <p>Pengajuan Surat</p>
+        <h2 id="surat">12</h2>
+    </div>
 
-    <main class="main">
-
-        <div class="header">
-
-            <h2>Dashboard SIDAKRT</h2>
-
-            <input
-                class="search"
-                type="text"
-                placeholder="Cari informasi..."
-            >
-
-        </div>
-
-        <section class="hero">
-
-            <h2>Selamat Datang Pengurus RT</h2>
-
-            <p>
-                Bersama membangun lingkungan
-                yang tertib, aktif dan transparan.
-            </p>
-
-        </section>
-
-        <section class="cards">
-
-            <div class="card">
-                <p>Jumlah Warga</p>
-                <h3>643</h3>
-            </div>
-
-            <div class="card">
-                <p>Kepala Keluarga</p>
-                <h3>185</h3>
-            </div>
-
-            <div class="card">
-                <p>Pengajuan Surat</p>
-                <h3>12</h3>
-            </div>
-
-            <div class="card">
-                <p>Kas RT</p>
-                <h3>Rp12,5JT</h3>
-            </div>
-
-        </section>
-
-        <section class="content">
-
-            <div class="panel">
-
-                <h3>Pengajuan Surat Terbaru</h3>
-
-                <table>
-
-                    <tr>
-                        <th>Nama</th>
-                        <th>Jenis Surat</th>
-                        <th>Status</th>
-                    </tr>
-
-                    <tr>
-                        <td>Budi Santoso</td>
-                        <td>Domisili</td>
-                        <td>
-                            <span class="badge">
-                                Disetujui
-                            </span>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>Siti Aminah</td>
-                        <td>SKCK</td>
-                        <td>
-                            <span class="badge">
-                                Disetujui
-                            </span>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>Andi Pratama</td>
-                        <td>Usaha</td>
-                        <td>
-                            <span class="badge">
-                                Disetujui
-                            </span>
-                        </td>
-                    </tr>
-
-                </table>
-
-            </div>
-
-            <div class="panel">
-
-                <h3>Agenda RT</h3>
-
-                <ul class="agenda">
-
-                    <li>
-                        📅 Kerja Bakti <br>
-                        21 Juni 2026
-                    </li>
-
-                    <li>
-                        📅 Posyandu <br>
-                        24 Juni 2026
-                    </li>
-
-                    <li>
-                        📅 Rapat Warga <br>
-                        28 Juni 2026
-                    </li>
-
-                </ul>
-
-            </div>
-
-        </section>
-
-        <div class="footer">
-            SIDAKRT © 2026
-        </div>
-
-    </main>
+    <div class="card">
+        <p>Kas RT</p>
+        <h2 id="kas">12.500.000</h2>
+    </div>
 
 </div>
 
-</body>
-</html>
+<div class="actions">
+    <button class="btn" onclick="bukaModal()">
+        ⚙️ Edit Data Dashboard
+    </button>
+</div>
+
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <h2>Edit Data Dashboard</h2>
+
+        <div class="input-group">
+            <label>Jumlah Warga</label>
+            <input id="inputWarga">
+        </div>
+
+        <div class="input-group">
+            <label>Kepala Keluarga</label>
+            <input id="inputKK">
+        </div>
+
+        <div class="input-group">
+ 
