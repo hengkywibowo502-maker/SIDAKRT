@@ -190,4 +190,95 @@ body{
         </div>
 
         <div class="input-group">
- 
+            <label>Pengajuan Surat</label>
+            <input id="inputSurat">
+        </div>
+
+        <div class="input-group">
+            <label>Kas RT</label>
+            <input id="inputKas">
+        </div>
+
+        <button class="save" onclick="simpanData()">
+            Simpan
+        </button>
+
+        <button class="close" onclick="tutupModal()">
+            Tutup
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function bukaModal(){
+
+    document.getElementById("modal").style.display="block";
+
+    document.getElementById("inputWarga").value=
+    document.getElementById("warga").innerText;
+
+    document.getElementById("inputKK").value=
+    document.getElementById("kk").innerText;
+
+    document.getElementById("inputSurat").value=
+    document.getElementById("surat").innerText;
+
+    document.getElementById("inputKas").value=
+    document.getElementById("kas").innerText;
+}
+
+function tutupModal(){
+    document.getElementById("modal").style.display="none";
+}
+
+function simpanData(){
+
+    let warga=document.getElementById("inputWarga").value;
+    let kk=document.getElementById("inputKK").value;
+    let surat=document.getElementById("inputSurat").value;
+    let kas=document.getElementById("inputKas").value;
+
+    document.getElementById("warga").innerText=warga;
+    document.getElementById("kk").innerText=kk;
+    document.getElementById("surat").innerText=surat;
+    document.getElementById("kas").innerText=kas;
+
+    localStorage.setItem("warga",warga);
+    localStorage.setItem("kk",kk);
+    localStorage.setItem("surat",surat);
+    localStorage.setItem("kas",kas);
+
+    tutupModal();
+}
+
+window.onload=function(){
+
+    if(localStorage.getItem("warga")){
+        document.getElementById("warga").innerText=
+        localStorage.getItem("warga");
+    }
+
+    if(localStorage.getItem("kk")){
+        document.getElementById("kk").innerText=
+        localStorage.getItem("kk");
+    }
+
+    if(localStorage.getItem("surat")){
+        document.getElementById("surat").innerText=
+        localStorage.getItem("surat");
+    }
+
+    if(localStorage.getItem("kas")){
+        document.getElementById("kas").innerText=
+        localStorage.getItem("kas");
+    }
+
+}
+
+</script>
+
+</body>
+</html>
